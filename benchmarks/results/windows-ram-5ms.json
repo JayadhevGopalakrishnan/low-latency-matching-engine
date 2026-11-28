@@ -1,0 +1,16 @@
+{
+"schema_version":2,
+"storage_mode":"process_memory",
+"hardware_threads":16,
+"initial_resting_orders":12000,
+"core_latency_target_ns":5000000,
+"optimized":{"commands":40000,"seconds":0.0133687,"commands_per_second":2992063.55143,"p50_ns":200,"p95_ns":600,"p99_ns":1200,"max_ns":685400,"final_orders":17000},
+"vector_reference":{"commands":40000,"seconds":1.0411498,"commands_per_second":38419.0632318,"p50_ns":25200,"p95_ns":48700,"p99_ns":75900,"max_ns":2958500,"final_orders":17000},
+"ram_event_capture":{"commands":40000,"seconds":0.0197523,"commands_per_second":2025080.62352,"p50_ns":300,"p95_ns":800,"p99_ns":1500,"max_ns":1290900,"final_orders":17000},
+"captured_events":70000,
+"concurrent_ingress":{"commands":16000,"seconds":0.0229658,"commands_per_second":696688.118855,"p50_ns":305600,"p95_ns":442200,"p99_ns":637400,"max_ns":889000,"final_orders":28000},
+"throughput_improvement_percent":7687.9659204,
+"core_p99_target_passed":true,
+"ram_event_p99_target_passed":true,
+"ingress_p99_target_passed":true
+}

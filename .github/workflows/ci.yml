@@ -1,0 +1,45 @@
+name: correctness-and-performance
+on: [push, pull_request]
+
+jobs:
+  correctness:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure --timeout 120
+      - name: Benchmark (informational on shared CI hardware)
+        shell: bash
+        run: |
+          if [ -f build/Release/engine_bench.exe ]; then
+            build/Release/engine_bench.exe --json build/benchmark.json
+          else
+            build/engine_bench --json build/benchmark.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ matrix.os }}
+          path: build/benchmark.json
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DENABLE_SANITIZERS=ON
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure --timeout 180
+
+  thread-sanitizer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build-tsan -DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_THREAD_SANITIZER=ON
+      - run: cmake --build build-tsan --target concurrency_tests --parallel
+      - run: ctest --test-dir build-tsan -R concurrent_integrity --output-on-failure --timeout 180

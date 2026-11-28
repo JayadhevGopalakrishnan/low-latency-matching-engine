@@ -1,0 +1,11 @@
+{
+"schema_version":1,
+"hardware_threads":16,
+"initial_resting_orders":12000,
+"core_latency_target_ns":2000000,
+"optimized":{"commands":40000,"seconds":0.0087935,"commands_per_second":4548814.46523,"p50_ns":100,"p95_ns":300,"p99_ns":400,"max_ns":278800,"final_orders":17000},
+"vector_reference":{"commands":40000,"seconds":0.7584978,"commands_per_second":52735.81545,"p50_ns":17700,"p95_ns":32700,"p99_ns":41800,"max_ns":329000,"final_orders":17000},
+"concurrent_ingress":{"commands":16000,"seconds":0.0186008,"commands_per_second":860178.056858,"p50_ns":253000,"p95_ns":449000,"p99_ns":858400,"max_ns":1183800,"final_orders":28000},
+"throughput_improvement_percent":8525.66441121,
+"core_p99_target_passed":true
+}

@@ -1,0 +1,15 @@
+# Exact deterministic regression fixture: FIFO, maker price, IOC, market expiry, duplicate/cancel.
+action,id,side,type,price,quantity,tif
+NEW,1,SELL,LIMIT,101,5,GTC
+NEW,2,SELL,LIMIT,100,3,GTC
+NEW,3,SELL,LIMIT,100,4,GTC
+NEW,4,BUY,LIMIT,101,9,GTC
+BOOK
+NEW,5,BUY,LIMIT,100,6,IOC
+NEW,6,BUY,MARKET,0,7,IOC
+NEW,7,BUY,LIMIT,99,8,GTC
+NEW,7,SELL,LIMIT,1,9,GTC
+NEW,8,SELL,MARKET,0,3,IOC
+CANCEL,7
+CANCEL,7
+BOOK
